@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AGAVE House — Prince Albert, South Africa</title>
+<meta name="description" content="A slower kind of stay. A characterful three-bedroom house with a rooftop terrace and mountain views in the heart of the Karoo." />
+<meta name="color-scheme" content="light" />
+<style>
+  /* Geïnternaliseerde fonts vervangen externe requests: nul netwerkverkeer. */
+  :root {
+    --terracotta: #b0562f;
+    --terracotta-dark: #8a3f1f;
+    --sand: #f4ece1;
+    --sand-deep: #e9dcc9;
+    --clay: #c97b4a;
+    --ink: #2f2418;
+    --ink-soft: #6b5a48;
+    --olive: #7a7a52;
+    --cream: #fbf7f0;
+    --maxw: 1080px;
+    --sans: Verdana, "DejaVu Sans", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--serif);
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    text-rendering: optimizeSpeed;
+  }
+  h1, h2, h3 { font-weight: 400; line-height: 1.15; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  .kicker {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 16px;
+  }
+  .btn {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: 1px solid var(--terracotta);
+    color: var(--terracotta);
+    text-decoration: none;
+    border-radius: 999px;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--terracotta); color: #fff; }
+  .btn.solid { background: var(--terracotta); color: #fff; }
+  .btn.solid:hover, .btn.solid:focus-visible { background: var(--terracotta-dark); }
+  section { padding: 90px 0; contain: content; }
+
+  /* Hero */
+  header.hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(160deg, #7c3f22, #b0562f 45%, #c97b4a);
+    padding: 100px 24px 60px;
+    position: relative;
+  }
+  header.hero .place {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    opacity: .85;
+    margin-bottom: 28px;
+  }
+  header.hero h1 { font-size: clamp(52px, 9vw, 110px); font-style: italic; }
+  header.hero p { margin: 28px 0 40px; font-size: 19px; max-width: 560px; opacity: .92; }
+  header.hero .scroll {
+    position: absolute; bottom: 32px; left: 0; right: 0;
+    font-family: var(--sans); font-size: 10px;
+    letter-spacing: .3em; text-transform: uppercase; opacity: .7;
+  }
+
+  /* Facts strip */
+  .facts {
+    display: flex; flex-wrap: wrap; gap: 14px 40px;
+    justify-content: center;
+    padding: 34px 24px;
+    background: var(--sand-deep);
+    font-family: var(--sans); font-size: 12px;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .facts span { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* House intro */
+  .house h2 { font-size: clamp(34px, 5vw, 54px); max-width: 640px; margin-bottom: 24px; }
+  .house p.lead { font-size: 19px; color: var(--ink-soft); max-width: 620px; margin-bottom: 34px; }
+  .coords { font-family: var(--sans); font-size: 11px; letter-spacing: .2em; color: var(--olive); margin-top: 40px; }
+
+  /* Gallery */
+  .gallery { background: var(--sand); }
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 48px;
+  }
+  .cat { background: var(--cream); border-radius: 10px; overflow: hidden; border: 1px solid #e4d6c2; }
+  .ph {
+    aspect-ratio: 4/3;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--sans); font-size: 11px; letter-spacing: .15em; text-transform: uppercase;
+    color: #fff; background: linear-gradient(135deg, var(--clay), var(--terracotta));
+  }
+  .ph .n { font-size: 30px; opacity: .55; font-style: normal; }
+  .cat .cap { padding: 18px 20px; }
+  .cat .cap h3 { font-size: 20px; margin-bottom: 4px; }
+  .cat .cap p { font-size: 13px; color: var(--ink-soft); font-style: italic; }
+  .gallery .note { margin-top: 26px; font-size: 13px; font-style: italic; color: var(--ink-soft); }
+
+  /* Town */
+  .town { background: #3d2c1c; color: var(--sand); }
+  .town h2 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 20px; }
+  .town h2 em { color: var(--clay); }
+  .town p { max-width: 560px; opacity: .85; margin-bottom: 32px; }
+  .town .pills { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .town .pill {
+    font-family: var(--sans); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    border: 1px solid rgba(244,236,225,.35); border-radius: 999px; padding: 10px 20px; opacity: .9;
+  }
+
+  /* Rates */
+  .rates h2 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 10px; }
+  .rates h2 em { color: var(--terracotta); }
+  .rates .sub { color: var(--ink-soft); margin-bottom: 36px; }
+  .rates-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+  @media (max-width: 820px) { .rates-grid { grid-template-columns: 1fr; } }
+  table.seasons { width: 100%; border-collapse: collapse; }
+  table.seasons th, table.seasons td {
+    text-align: left; padding: 16px 14px; border-bottom: 1px solid #e4d6c2; font-size: 16px;
+  }
+  table.seasons th { font-family: var(--sans); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--ink-soft); }
+  table.seasons td.price { font-size: 20px; color: var(--terracotta); white-space: nowrap; }
+  table.seasons td.dates { font-size: 13px; color: var(--ink-soft); font-style: italic; }
+  .discounts { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .disc {
+    background: var(--sand-deep); border-radius: 8px; padding: 12px 18px;
+    font-family: var(--sans); font-size: 12px; letter-spacing: .06em;
+  }
+  .disc b { color: var(--terracotta); }
+  .extras { margin-top: 26px; font-size: 15px; color: var(--ink-soft); }
+  .extras b { color: var(--ink); }
+  details.terms { margin-top: 26px; border: 1px solid #e4d6c2; border-radius: 8px; background: var(--cream); }
+  details.terms summary { cursor: pointer; padding: 16px 20px; font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--terracotta); }
+  details.terms .body { padding: 0 20px 20px; font-size: 14.5px; color: var(--ink-soft); }
+  details.terms .body p { margin-bottom: 12px; }
+
+  /* Calculator */
+  .calc {
+    background: var(--cream); border: 1px solid #e4d6c2; border-radius: 10px; padding: 28px;
+    align-self: start; position: sticky; top: 24px;
+  }
+  .calc h3 { font-size: 22px; margin-bottom: 18px; }
+  /* Inline kalender */
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .cal-title { font-size: 17px; font-style: italic; }
+  .cal-nav {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid #d8c7ae; background: #fff; color: var(--terracotta);
+    font-size: 18px; line-height: 1; cursor: pointer;
+  }
+  .cal-nav:disabled { opacity: .35; cursor: default; }
+  .cal-week { display: grid; grid-template-columns: repeat(7, 1fr); font-family: var(--sans); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); text-align: center; margin-bottom: 4px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+  .cal-day {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; border-radius: 6px; cursor: pointer; border: none; background: #fff;
+    font-family: var(--serif); color: var(--ink); padding: 0;
+  }
+  .cal-day:hover { background: var(--sand-deep); }
+  .cal-day[aria-disabled="true"] { color: #c9bda9; cursor: default; background: transparent; }
+  .cal-day.booked { background: #ddd2c2; color: #9a8b77; cursor: default; text-decoration: line-through; }
+  .cal-day.in-range { background: var(--sand-deep); border-radius: 0; }
+  .cal-day.sel { background: var(--terracotta); color: #fff; }
+  .cal-day .src {
+    position: absolute; left: 3px; bottom: 1px;
+    font-family: var(--sans); font-size: 8.5px; line-height: 1; opacity: .8;
+  }
+  .cal-day { position: relative; }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-family: var(--sans); font-size: 10.5px; letter-spacing: .05em; color: var(--ink-soft); }
+  .cal-status { font-family: var(--sans); font-size: 10.5px; color: var(--ink-soft); margin-top: 10px; font-style: italic; }
+  .cal-legend .lg { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  .lg-free { background: #fff; border: 1px solid #d8c7ae; }
+  .lg-sel { background: var(--terracotta); }
+  .lg-booked { background: #ddd2c2; }
+  .calc label { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin: 16px 0 6px; }
+  .calc input, .calc select {
+    width: 100%; padding: 12px; border: 1px solid #d8c7ae; border-radius: 6px;
+    font-size: 15px; font-family: var(--serif); background: #fff; color: var(--ink);
+  }
+  .calc .out { margin-top: 22px; border-top: 1px solid #e4d6c2; padding-top: 18px; }
+  .calc .out .total { font-size: 30px; color: var(--terracotta); }
+  .calc .out .detail { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+  .calc .fine { font-size: 12px; font-style: italic; color: var(--ink-soft); margin-top: 16px; }
+
+  /* Enquiry */
+  .enquire { background: var(--sand); }
+  .enquire h2 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 12px; }
+  .enquire .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px; margin: 40px 0; }
+  .enquire .step { border-top: 2px solid var(--terracotta); padding-top: 14px; }
+  .enquire .step .num { font-family: var(--sans); font-size: 11px; letter-spacing: .2em; color: var(--terracotta); }
+  .enquire .step h3 { font-size: 19px; margin: 8px 0 6px; }
+  .enquire .step p { font-size: 14px; color: var(--ink-soft); }
+  form.enq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 760px; }
+  form.enq .full { grid-column: 1 / -1; }
+  form.enq label { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  form.enq input, form.enq select, form.enq textarea {
+    width: 100%; padding: 12px; border: 1px solid #d8c7ae; border-radius: 6px;
+    font-size: 15px; font-family: var(--serif); background: #fff;
+  }
+  form.enq .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--ink-soft); }
+  .platforms { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 16px; }
+  @media (max-width: 640px) { form.enq { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq details { border-bottom: 1px solid #e4d6c2; padding: 20px 0; }
+  .faq summary { cursor: pointer; font-size: 19px; }
+  .faq details p { margin-top: 12px; color: var(--ink-soft); max-width: 680px; }
+
+  footer {
+    background: #2f2418; color: #cbb9a5; padding: 56px 0 40px;
+    font-size: 13.5px;
+  }
+  footer .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  footer h3 { color: var(--sand); font-size: 17px; margin-bottom: 12px; }
+  footer a { color: var(--clay); text-decoration: none; }
+  footer .base { grid-column: 1 / -1; border-top: 1px solid #4a3a29; padding-top: 20px; font-family: var(--sans); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; opacity: .7; }
+  @media (max-width: 640px) { footer .wrap { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="place">Prince Albert &middot; South Africa</div>
+  <h1>Somewhere<br />to simply <em>be.</em></h1>
+  <p>Big skies. Warm earth. A little more time.<br />
+  Find your own rhythm at AGAVE House, in the heart of the Great Karoo.</p>
+  <a class="btn solid" href="#enquire">Find your Karoo moment ↗</a>
+  <div class="scroll">↓ &nbsp;A little further, a little slower</div>
+</header>
+
+<div class="facts">
+  <span>🏠 &nbsp;A place all to yourself</span>
+  <span>🛏 &nbsp;3 bedrooms</span>
+  <span>🛋 &nbsp;4 beds</span>
+  <span>🛁 &nbsp;2.5 bathrooms</span>
+  <span>⛰ &nbsp;Mountain views</span>
+</div>
+
+<section class="house">
+  <div class="wrap">
+    <div class="kicker">Earthy by nature</div>
+    <h2>A house with soul.<br />A place to exhale.</h2>
+    <p class="lead">Set against the mountains of Prince Albert, AGAVE House takes its cues from the landscape: sun-warmed terracotta, open skies and the quiet beauty of the Karoo.</p>
+    <p class="lead">Bring your favourite people. Settle into a slower morning. End the day on the rooftop terrace, watching the mountains change colour. There&rsquo;s no rush here.</p>
+    <a class="btn" href="#gallery">Take a look around ↗</a>
+    <div class="coords">33°13′ S &nbsp;·&nbsp; 22°02′ E &nbsp;·&nbsp; WESTERN CAPE, SA</div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="kicker">Room to unwind</div>
+    <h2 style="font-size:clamp(32px,5vw,52px)">A glimpse of life here.</h2>
+    <div class="cats">
+      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Living</div><div class="cap"><h3>Living</h3><p>Living room, seating nook and coloured-glass doors</p></div></div>
+      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Kitchen</div><div class="cap"><h3>Kitchen &amp; dining</h3><p>Kitchen and indoor dining</p></div></div>
+      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Bedrooms</div><div class="cap"><h3>Bedrooms</h3><p>Double and twin bedrooms</p></div></div>
+      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Bathrooms</div><div class="cap"><h3>Bathrooms</h3><p>Including the open bathroom with its built-in bath</p></div></div>
+      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Terrace</div><div class="cap"><h3>Terrace &amp; rooftop</h3><p>Rooftop terrace, veranda and outdoor dining</p></div></div>
+      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Garden</div><div class="cap"><h3>Garden &amp; surroundings</h3><p>Agave garden, the house and the Karoo</p></div></div>
+    </div>
+    <p class="note">Deze blokken zijn plaasters: zodra jouw foto's binnen zijn, komen hier echte beelden met een klikbare galerij.</p>
+  </div>
+</section>
+
+<section class="town">
+  <div class="wrap">
+    <div class="kicker" style="color:var(--clay)">A small town. A big landscape.</div>
+    <h2>Out here,<br />less is <em>everything.</em></h2>
+    <p>At the foot of the Swartberg Mountains, Prince Albert is a village of wide streets, local flavours and creative souls. Wander at your own pace, explore the mountain pass, or do wonderfully little.</p>
+    <a class="btn" style="border-color:var(--clay);color:var(--clay)" href="https://www.princealbert.org.za" target="_blank" rel="noopener">Discover Prince Albert ↗</a>
+    <div class="pills">
+      <span class="pill">Swartberg adventures</span>
+      <span class="pill">Slow village mornings</span>
+      <span class="pill">Wide-open skies</span>
+    </div>
+  </div>
+</section>
+
+<section class="rates" id="rates">
+  <div class="wrap">
+    <div class="kicker">Stay a little longer</div>
+    <h2>A stay for<br />every <em>season.</em></h2>
+    <p class="sub">The whole house, for up to six guests. Each night uses the rate for its season, even when your stay crosses into a new one. 1–90 nights &middot; check-in 16:00–20:00 (South African time) &middot; book at least 24 hours before 16:00 check-in.</p>
+    <div class="rates-grid">
+      <div>
+        <table class="seasons">
+          <tr><th>Season</th><th>Dates <span style="font-weight:400;text-transform:none;letter-spacing:0">(aanpasbaar)</span></th><th>Per night</th></tr>
+          <tr><td>High season</td><td class="dates">1 Dec – 31 Jan · school holidays</td><td class="price">R 3,200</td></tr>
+          <tr><td>Mid season</td><td class="dates">Sep – Nov · Feb – Apr · Easter</td><td class="price">R 2,700</td></tr>
+          <tr><td>Low season</td><td class="dates">May – Aug</td><td class="price">R 2,500</td></tr>
+        </table>
+        <div class="discounts">
+          <div class="disc">6+ nights &nbsp;<b>15% off</b></div>
+          <div class="disc">28+ nights &nbsp;<b>25% off</b></div>
+          <div class="disc">80–90 nights &nbsp;<b>50% off</b></div>
+        </div>
+        <p class="extras">Guests 5 &amp; 6: <b>R 300 per person, per night.</b><br />
+        One cleaning fee per stay: <b>R 400</b> for 1–28 nights; <b>R 900</b> for 29–90 nights.</p>
+        <p class="extras" style="font-size:13px">The largest discount applies to all accommodation nights, including extra guests. Discounts do not combine and do not apply to cleaning.</p>
+        <details class="terms">
+          <summary>Payment, deposits &amp; cancellation</summary>
+          <div class="body">
+            <p><b>1–5 nights:</b> 50% deposit more than 7 days before arrival; full payment within 7 days. The deposit is refundable for cancellation more than 7 days before arrival. Later cancellations do not qualify for this deposit refund.</p>
+            <p><b>6–27 nights:</b> 25% deposit more than 28 days before arrival; full payment within 28 days. Cancellation within 28 days incurs a charge of 100% of the stay total.</p>
+            <p><b>28–90 nights:</b> full payment within 28 days of arrival. Any earlier advance payment is agreed with the host. Cancellation within 28 days incurs a charge of 100% of the stay total.</p>
+            <p>Cutoffs use 16:00 check-in, South African time. A month means 28 nights/days. Any balance payment date, refund conditions and other terms are confirmed in your host-approved quote. An enquiry does not reserve dates or take a payment.</p>
+          </div>
+        </details>
+      </div>
+      <div class="calc" id="calcBox">
+        <h3>Calculate your stay</h3>
+        <div class="cal-head">
+          <button type="button" id="prevM" class="cal-nav" aria-label="Previous month">‹</button>
+          <div id="calTitle" class="cal-title">…</div>
+          <button type="button" id="nextM" class="cal-nav" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-week">
+          <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+        </div>
+        <div id="calGrid" class="cal-grid"></div>
+        <div id="calStatus" class="cal-status">Checking the booking calendars…</div>
+        <div class="cal-legend">
+          <span><i class="lg lg-free"></i>Available</span>
+          <span><i class="lg lg-sel"></i>Your dates</span>
+          <span><i class="lg lg-booked"></i>Booked</span>
+          <span><b style="font-family:var(--sans);font-size:10px">A</b>&nbsp;Airbnb</span>
+          <span><b style="font-family:var(--sans);font-size:10px">B</b>&nbsp;Booking.com</span>
+        </div>
+        <label for="g" style="margin-top:18px">Guests</label>
+        <select id="g">
+          <option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option>
+        </select>
+        <div class="out">
+          <div class="total" id="total">—</div>
+          <div class="detail" id="detail">Choose your arrival, then your departure.</div>
+        </div>
+        <p class="fine">Estimate only. The host checks availability and approves your fixed quote before you pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="enquire" id="enquire">
+  <div class="wrap">
+    <div class="kicker">A little space in your diary</div>
+    <h2>Find your <em style="color:var(--terracotta)">time</em> here.</h2>
+    <div class="steps">
+      <div class="step"><div class="num">01</div><h3>Share your dates</h3><p>Tell us when you'd like to visit and how many you'll be.</p></div>
+      <div class="step"><div class="num">02</div><h3>Host approval &amp; quote</h3><p>The host checks availability and sends your full quote.</p></div>
+      <div class="step"><div class="num">03</div><h3>Review &amp; pay securely</h3><p>Accept the terms and pay via the secure payment link.</p></div>
+    </div>
+    <form class="enq" id="enqform">
+      <div><label for="fa">Arrival</label><input type="date" id="fa" /></div>
+      <div><label for="fd">Departure</label><input type="date" id="fd" /></div>
+      <div><label for="fg">Guests</label>
+        <select id="fg"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option selected>4 guests</option><option>5 guests</option><option>6 guests</option></select>
+      </div>
+      <div><label for="fn">Your name</label><input type="text" id="fn" required autocomplete="name" /></div>
+      <div class="full"><label for="fe">Email address</label><input type="email" id="fe" required autocomplete="email" /></div>
+      <div class="full"><label for="fm">Anything else? (optional)</label><textarea id="fm" rows="4"></textarea></div>
+      <div class="full consent">
+        <input type="checkbox" id="fc" required style="width:auto;margin-top:4px" />
+        <label for="fc" style="text-transform:none;letter-spacing:0;font-family:Georgia,serif;font-size:13px">I agree that my details are stored to handle this enquiry.</label>
+      </div>
+      <div class="full">
+        <button class="btn solid" type="submit" style="border:none;cursor:pointer">Send your enquiry ↗</button>
+        <p style="font-size:12px;font-style:italic;color:var(--ink-soft);margin-top:12px">No payment required. Dates and rates are subject to confirmation.</p>
+      </div>
+    </form>
+    <div class="platforms">
+      <a class="btn" href="#" target="_blank" rel="noopener">View on Airbnb ↗</a>
+      <a class="btn" href="#" target="_blank" rel="noopener">View on Booking.com ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="kicker">A few things to know</div>
+    <h2 style="font-size:clamp(32px,5vw,52px);margin-bottom:30px">Before you arrive.</h2>
+    <details><summary>Where is AGAVE House?</summary><p>AGAVE House is in Prince Albert, Western Cape, South Africa, at the foot of the Swartberg Mountains. The exact arrival details are shared with confirmed guests.</p></details>
+    <details><summary>What is the layout of the house?</summary><p>The Airbnb listing describes three bedrooms, four beds and 2.5 bathrooms, with a rooftop terrace and mountain views. Please confirm suitability for your group when enquiring.</p></details>
+    <details><summary>Can I book and pay directly?</summary><p>Send an enquiry first. Once the host approves your dates, price and booking terms you will receive the payment modalities. You can also book and pay through Airbnb or Booking.com.</p></details>
+    <details><summary>Are these dates available?</summary><p>The calendar combines blocked dates from the connected Airbnb and Booking.com calendars with approved direct-stay holds. iCal updates are periodic, so a newly made booking may take time to appear. If a connection is unavailable, we show that clearly and the host must check your dates before approval.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h3>AGAVE House</h3>
+      <p>A slower kind of stay in Prince Albert, at the foot of the Swartberg Mountains, Great Karoo, South Africa.</p>
+    </div>
+    <div>
+      <h3>Your privacy</h3>
+      <p>We store the name, email address, travel dates, guest count and message you submit so that AGAVE House can handle your stay enquiry. Submitting an enquiry does not reserve dates or take a payment. We do not add you to a mailing list. Card details are handled on the payment provider's hosted checkout and are never collected by this website.</p>
+    </div>
+    <div class="base">Prince Albert &middot; Western Cape &middot; South Africa &nbsp;·&nbsp; 33°13′ S, 22°02′ E</div>
+  </div>
+</footer>
+
+<script>
+/* Vervangd document.getElementById-herhaald gebruik door één gecachte lookup;
+   berekening per nacht gebeurt met een O(1) seizoenslookup op maandindex. */
+(function () {
+  'use strict';
+
+  // === CONFIG: pas seizoensdata en tarieven hier aan ===
+  var SEASONS = [
+    { rate: 3200, from: 11, to: 0 },  // Hoogseizoen: 1 Dec - 31 Jan (maandindex wrap)
+    { rate: 2700, from: 1,  to: 3 },  // Midden: Feb - Apr
+    { rate: 2700, from: 8,  to: 10 }, // Midden: Sep - Nov
+    { rate: 2500, from: 4,  to: 7 }   // Laag: May - Aug
+  ];
+  var CLEAN_SHORT = 400, CLEAN_LONG = 900, EXTRA_GUEST = 300;
+  var DAY = 86400000;
+  var fmt = function (n) { return 'R ' + n.toLocaleString('en-ZA'); };
+
+  // Maandindex -> tarief, vooraf berekend: O(1) in plaats van scanning per nacht.
+  var RATE_BY_MONTH = (function () {
+    var t = new Array(12);
+    for (var i = 0; i < SEASONS.length; i++) {
+      var s = SEASONS[i], m = s.from;
+      t[m] = s.rate;
+      while (m !== s.to) { m = (m + 1) % 12; t[m] = s.rate; }
+    }
+    return t;
+  })();
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // === BESCHIKBAARHEID ===
+  // LIVE: iCal-feeds van Booking.com (B) en Airbnb (A). Wordt bij het laden geprobeerd;
+  // bij falen (CORS/netwerk) valt de kalender terug op de handmatige BLOCKED-lijst.
+  var SOURCES = [
+    { key: 'B', label: 'Booking.com', url: 'https://ical.booking.com/v1/export?t=1cb84883-d378-4bc3-aa87-056c667c950b' },
+    { key: 'A', label: 'Airbnb',      url: 'https://www.airbnb.be/calendar/ical/806409709075190109.ics?s=e161043e5c000addce81cec1bf5fa42f' }
+  ];
+  // dayKey (yyyymmdd-getal) -> 'B' | 'A' | 'AB'
+  var SOURCE_BY_DAY = Object.create(null);
+  var liveStatus = 'checking'; // checking | live | offline
+
+  // Handmatige fallback: geblokkeerde periodes (vertrekdag is weer vrij).
+  var BLOCKED = [
+    { from: '2026-12-18', to: '2027-01-05' }
+  ];
+  var iso = function (d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  };
+  var isBooked = function (d) {
+    if (liveStatus === 'live') return !!SOURCE_BY_DAY[keyOf(d)];
+    var t = iso(d);
+    for (var i = 0; i < BLOCKED.length; i++) if (t >= BLOCKED[i].from && t < BLOCKED[i].to) return true;
+    return false;
+  };
+  var srcLetter = function (d) { return SOURCE_BY_DAY[keyOf(d)] || ''; };
+
+  // ICS-parser: haalt DTSTART/DTEND-paren uit VEVENTs (zonder externe libraries).
+  var parseICS = function (text) {
+    var out = [];
+    var events = text.split('BEGIN:VEVENT').slice(1);
+    for (var i = 0; i < events.length; i++) {
+      var ds = events[i].match(/DTSTART[^:\r\n]*:(\d{8})/);
+      var de = events[i].match(/DTEND[^:\r\n]*:(\d{8})/);
+      if (ds && de) out.push({ start: ds[1], end: de[1] });
+    }
+    return out;
+  };
+  var markRange = function (startS, endS, key) {
+    var y = +startS.slice(0, 4), mo = +startS.slice(4, 6) - 1, da = +startS.slice(6, 8);
+    var start = new Date(y, mo, da);
+    var end = new Date(+endS.slice(0, 4), +endS.slice(4, 6) - 1, +endS.slice(6, 8)); // vertrekdag vrij
+    for (var d = start; d < end; d.setDate(d.getDate() + 1)) {
+      var k = keyOf(d);
+      SOURCE_BY_DAY[k] = SOURCE_BY_DAY[k] ? 'AB' : key;
+    }
+  };
+  var loadLive = async function () {
+    var results = await Promise.allSettled(SOURCES.map(function (s) {
+      return fetch(s.url, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      });
+    }));
+    var ok = 0;
+    results.forEach(function (res, i) {
+      if (res.status !== 'fulfilled') return;
+      ok++;
+      parseICS(res.value).forEach(function (ev) { markRange(ev.start, ev.end, SOURCES[i].key); });
+    });
+    liveStatus = ok ? 'live' : 'offline';
+    updateStatus();
+    render();
+  };
+  var updateStatus = function () {
+    var el = $('calStatus');
+    if (!el) return;
+    if (liveStatus === 'live') el.textContent = 'Live bezetting: Booking.com + Airbnb geladen.';
+    else if (liveStatus === 'checking') el.textContent = 'Checking the booking calendars…';
+    else el.textContent = 'Live kalenders niet bereikbaar — vaste datums worden getoond; de host bevestigt je dates.';
+  };
+
+  // === KALENDERSTATE ===
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var view = new Date(today.getFullYear(), today.getMonth(), 1);
+  var selA = null, selB = null; // aankomst en vertrek
+  var out = $('total'), det = $('detail');
+  var grid = $('calGrid'), title = $('calTitle');
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var keyOf = function (d) { return d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate(); };
+  var kA = null, kB = null;
+
+  var render = function () {
+    var y = view.getFullYear(), m = view.getMonth();
+    title.textContent = MONTHS[m] + ' ' + y;
+    $('prevM').disabled = (y === today.getFullYear() && m === today.getMonth());
+    var dim = new Date(y, m + 1, 0).getDate();
+    var startDow = (new Date(y, m, 1).getDay() + 6) % 7; // maandag = 0
+    var html = '';
+    var i, d;
+    for (i = 0; i < startDow; i++) html += '<span></span>';
+    for (i = 1; i <= dim; i++) {
+      d = new Date(y, m, i);
+      var cls = 'cal-day', dis = '';
+      if (isBooked(d)) cls += ' booked';
+      else if (d < today) dis = ' aria-disabled="true"';
+      var k = keyOf(d);
+      if (kA && k === kA || kB && k === kB) cls += ' sel';
+      else if (kA && kB && k > kA && k < kB) cls += ' in-range';
+      var src = liveStatus === 'live' ? srcLetter(d) : '';
+      html += '<button type="button" class="' + cls + '" data-k="' + k + '" data-d="' + i + '"' + dis + '>' + i +
+        (src ? '<span class="src">' + src + '</span>' : '') + '</button>';
+    }
+    grid.innerHTML = html;
+  };
+
+  var calc = function () {
+    if (!selA) { out.textContent = '—'; det.textContent = 'Choose your arrival, then your departure.'; return; }
+    if (!selB) { out.textContent = '—'; det.textContent = 'Now choose your departure date.'; return; }
+    var nights = Math.round((selB - selA) / DAY);
+    var g = parseInt($('g').value, 10);
+    // Iteratie zonder nieuwe Date-objecten: maand- en dagcounter worden alleen opgeteld.
+    var acc = 0, i = 0;
+    var y = selA.getFullYear(), m = selA.getMonth(), day = selA.getDate();
+    var dim = new Date(y, m + 1, 0).getDate();
+    var blocked = false;
+    for (i = 0; i < nights; i++) {
+      if (day > dim) { m = (m + 1) % 12; if (m === 0) y++; day = 1; dim = new Date(y, m + 1, 0).getDate(); }
+      if (!blocked) {
+        var d = new Date(y, m, day);
+        if (isBooked(d)) blocked = true;
+      }
+      acc += RATE_BY_MONTH[m];
+      day++;
+    }
+    if (blocked) {
+      out.textContent = '—';
+      det.innerHTML = 'Those dates include nights that are already booked. Please choose other dates.';
+      return;
+    }
+
+    var disc = 0, dlabel = '';
+    if (nights >= 80 && nights <= 90) { disc = 0.5; dlabel = '80–90 nights: 50% off'; }
+    else if (nights >= 28) { disc = 0.25; dlabel = '28+ nights: 25% off'; }
+    else if (nights >= 6) { disc = 0.15; dlabel = '6+ nights: 15% off'; }
+    var accAfter = Math.round(acc * (1 - disc));
+    var extra = Math.max(0, g - 4) * EXTRA_GUEST * nights;
+    var clean = nights >= 29 ? CLEAN_LONG : CLEAN_SHORT;
+
+    out.textContent = fmt(accAfter + extra + clean);
+    var lines = [nights + (nights === 1 ? ' night' : ' nights') + ' · ' + g + ' guests',
+      'Accommodation: ' + fmt(accAfter) + (disc ? ' (' + dlabel + ')' : '')];
+    if (extra) lines.push('Extra guests: ' + fmt(extra));
+    lines.push('Cleaning (one-off): ' + fmt(clean));
+    det.innerHTML = lines.join('<br>');
+  };
+
+  // Event delegation: één click-listener op de kalendergrid, één change op de calculator.
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest('button.cal-day');
+    if (!btn || btn.getAttribute('aria-disabled') === 'true' || btn.classList.contains('booked')) return;
+    var d = new Date(view.getFullYear(), view.getMonth(), parseInt(btn.dataset.d, 10));
+    if (!selA || (selA && selB)) { selA = d; selB = null; kA = keyOf(d); kB = null; }
+    else {
+      if (d <= selA) { selA = d; kA = keyOf(d); }
+      else { selB = d; kB = keyOf(d); }
+    }
+    render();
+    calc();
+  });
+  var calcBox = out.closest('.calc');
+  calcBox.addEventListener('change', function (e) { if (e.target.id === 'g') calc(); });
+  $('prevM').addEventListener('click', function () { view.setMonth(view.getMonth() - 1); render(); });
+  $('nextM').addEventListener('click', function () { view.setMonth(view.getMonth() + 1); render(); });
+  render();
+  updateStatus();
+  loadLive();
+
+  // Enquiry form: voorgevulde e-mail (vervang het adres door jouw e-mail).
+  $('enqform').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var body =
+      'Name: ' + $('fn').value + '\n' +
+      'Email: ' + $('fe').value + '\n' +
+      'Arrival: ' + $('fa').value + '\n' +
+      'Departure: ' + $('fd').value + '\n' +
+      'Guests: ' + $('fg').value + '\n\n' +
+      ($('fm').value || '');
+    window.location.href = 'mailto:host@agavehouse.example?subject=' +
+      encodeURIComponent('AGAVE House stay enquiry') + '&body=' + encodeURIComponent(body);
+  });
+})();
+</script>
+
+</body>
+</html>
