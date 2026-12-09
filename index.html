@@ -122,7 +122,30 @@
   .cat .cap { padding: 18px 20px; }
   .cat .cap h3 { font-size: 20px; margin-bottom: 4px; }
   .cat .cap p { font-size: 13px; color: var(--ink-soft); font-style: italic; }
-  .gallery .note { margin-top: 26px; font-size: 13px; font-style: italic; color: var(--ink-soft); }
+  .cat .imgwrap { aspect-ratio: 4/3; overflow: hidden; background: var(--sand-deep); }
+  .cat img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+  /* Lightbox */
+  .lb {
+    position: fixed; inset: 0; background: rgba(31, 22, 13, .94);
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 50; padding: 20px;
+  }
+  .lb.open { display: flex; }
+  .lb img { max-width: 92vw; max-height: 78vh; object-fit: contain; border-radius: 6px; }
+  .lb .lb-bar {
+    display: flex; align-items: center; gap: 18px; margin-top: 18px;
+    color: var(--sand); font-family: var(--sans); font-size: 12px; letter-spacing: .1em;
+  }
+  .lb .lb-btn {
+    background: transparent; border: 1px solid rgba(244,236,225,.5); color: var(--sand);
+    border-radius: 999px; padding: 10px 20px; font-family: var(--sans); font-size: 12px;
+    letter-spacing: .1em; cursor: pointer; text-transform: uppercase;
+  }
+  .lb .lb-btn:hover { background: rgba(244,236,225,.15); }
+  .lb .lb-close {
+    position: absolute; top: 16px; right: 20px; background: transparent; border: none;
+    color: var(--sand); font-size: 30px; cursor: pointer; line-height: 1;
+  }
 
   /* Town */
   .town { background: #3d2c1c; color: var(--sand); }
@@ -279,15 +302,7 @@
   <div class="wrap">
     <div class="kicker">Room to unwind</div>
     <h2 style="font-size:clamp(32px,5vw,52px)">A glimpse of life here.</h2>
-    <div class="cats">
-      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Living</div><div class="cap"><h3>Living</h3><p>Living room, seating nook and coloured-glass doors</p></div></div>
-      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Kitchen</div><div class="cap"><h3>Kitchen &amp; dining</h3><p>Kitchen and indoor dining</p></div></div>
-      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Bedrooms</div><div class="cap"><h3>Bedrooms</h3><p>Double and twin bedrooms</p></div></div>
-      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Bathrooms</div><div class="cap"><h3>Bathrooms</h3><p>Including the open bathroom with its built-in bath</p></div></div>
-      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Terrace</div><div class="cap"><h3>Terrace &amp; rooftop</h3><p>Rooftop terrace, veranda and outdoor dining</p></div></div>
-      <div class="cat"><div class="ph"><span class="n">◇</span>Foto's volgen · Garden</div><div class="cap"><h3>Garden &amp; surroundings</h3><p>Agave garden, the house and the Karoo</p></div></div>
-    </div>
-    <p class="note">Deze blokken zijn plaasters: zodra jouw foto's binnen zijn, komen hier echte beelden met een klikbare galerij.</p>
+    <div class="cats" id="cats"></div>
   </div>
 </section>
 
@@ -428,6 +443,16 @@
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-label="Photo gallery">
+  <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lb-bar">
+    <button class="lb-btn" id="lbPrev">‹ Prev</button>
+    <span id="lbCount"></span>
+    <button class="lb-btn" id="lbNext">Next ›</button>
+  </div>
+</div>
+
 <script>
 /* Vervangd document.getElementById-herhaald gebruik door één gecachte lookup;
    berekening per nacht gebeurt met een O(1) seizoenslookup op maandindex. */
@@ -457,6 +482,64 @@
   })();
 
   var $ = function (id) { return document.getElementById(id); };
+
+  // === GALERIJ: foto's uit images/, per ruimte ===
+  // Nieuwe foto? Voeg gewoon de bestandsnaam toe aan de juiste lijst hieronder.
+  var IMGP = 'images/';
+  var GALLERY = [
+    { title: 'Living', sub: 'Living room, seating nook and coloured-glass doors',
+      files: ['Living 01.jpeg','Living 02.jpeg','Living 03.jpeg','Living 04.jpeg','Living bib.jpeg','Living library.jpeg','Living view kitchen.jpeg','Living en terras.jpeg'] },
+    { title: 'Kitchen & dining', sub: 'Kitchen and indoor dining',
+      files: ['kitchen 01.jpeg','Kitchen 02.jpeg','Kitchen 03.jpeg'] },
+    { title: 'Bedrooms', sub: 'Master, main and twin bedrooms',
+      files: ['Masterbedroom.jpeg','Master bedroom 02.jpeg','Slaapkamer 03.jpeg','Slaapkamer 03 view 2.jpeg','Slaapkamer twin.jpeg','Slaapkamer twin 02.jpeg','Slaapkamer twin 03.jpeg','Slaapkamer twin noord.jpeg'] },
+    { title: 'Bathrooms', sub: 'Including the open bathroom with its built-in bath',
+      files: ['Shared bathroom.jpeg','Ensuite bathroom.jpeg','Toilet en suite .jpeg','Buitenbad Buitenzicht.jpeg'] },
+    { title: 'Terrace & rooftop', sub: 'Rooftop terrace, veranda, braai and outdoor dining',
+      files: ['Rooftop.jpeg','Rooftop met bergzicht.jpeg','Terras 01 Noord.jpeg','Terras 02.jpeg','Terras 05.jpeg','Terras 06.jpeg','Terras Oost.jpeg','Terras west.jpeg','Terras met braai.jpeg','Terras met tafel.jpeg','Terras middagschaduw.jpeg','Terras singles.jpeg','Terras vanuit de tuin.jpeg'] },
+    { title: 'Garden & surroundings', sub: 'Agave garden, the house and the Karoo',
+      files: ['Tuin.jpeg','Intimate corner.jpeg','Bergzicht.jpeg','Bergzicht omgeving.jpeg','Huis van Zuidkant.jpeg','Huis npprdkant.jpeg','Huis vanop oprit.jpeg','Huis zuid 02.jpeg','vooraanzicht huis en tuin zuid.jpeg','Westmuur aan ingang.jpeg'] }
+  ];
+  var enc = function (f) { return IMGP + encodeURIComponent(f); };
+  var catsEl = $('cats');
+
+  // Kaarten: alleen de eerste foto per categorie laadt meteen (lazy), de rest pas in de lightbox.
+  var catHTML = '';
+  GALLERY.forEach(function (c, ci) {
+    catHTML += '<div class="cat"><div class="imgwrap" data-ci="' + ci + '">' +
+      '<img src="' + enc(c.files[0]) + '" alt="' + c.title + '" loading="lazy" decoding="async" />' +
+      '</div><div class="cap"><h3>' + c.title + '</h3><p>' + c.files.length + ' photos · ' + c.sub + '</p></div></div>';
+  });
+  catsEl.innerHTML = catHTML;
+
+  // Lightbox met event delegation: één listener op de kaartenrij.
+  var lb = $('lb'), lbImg = $('lbImg'), lbCount = $('lbCount');
+  var cur = 0, curCat = 0;
+  var show = function () {
+    var c = GALLERY[curCat];
+    lbImg.src = enc(c.files[cur]);
+    lbImg.alt = c.title;
+    lbCount.textContent = (cur + 1) + ' / ' + c.files.length + ' · ' + c.title;
+  };
+  catsEl.addEventListener('click', function (e) {
+    var wrap = e.target.closest('.imgwrap');
+    if (!wrap) return;
+    curCat = +wrap.getAttribute('data-ci'); cur = 0;
+    show();
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  var closeLb = function () { lb.classList.remove('open'); lbImg.src = ''; document.body.style.overflow = ''; };
+  $('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') { cur = (cur - 1 + GALLERY[curCat].files.length) % GALLERY[curCat].files.length; show(); }
+    else if (e.key === 'ArrowRight') { cur = (cur + 1) % GALLERY[curCat].files.length; show(); }
+  });
+  $('lbPrev').addEventListener('click', function () { cur = (cur - 1 + GALLERY[curCat].files.length) % GALLERY[curCat].files.length; show(); });
+  $('lbNext').addEventListener('click', function () { cur = (cur + 1) % GALLERY[curCat].files.length; show(); });
 
   // === BESCHIKBAARHEID ===
   // LIVE: iCal-feeds van Booking.com (B) en Airbnb (A). Wordt bij het laden geprobeerd;
