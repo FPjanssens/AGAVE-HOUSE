@@ -545,8 +545,8 @@
   // LIVE: iCal-feeds van Booking.com (B) en Airbnb (A). Wordt bij het laden geprobeerd;
   // bij falen (CORS/netwerk) valt de kalender terug op de handmatige BLOCKED-lijst.
   var SOURCES = [
-    { key: 'B', label: 'Booking.com', url: 'https://ical.booking.com/v1/export?t=1cb84883-d378-4bc3-aa87-056c667c950b' },
-    { key: 'A', label: 'Airbnb',      url: 'https://www.airbnb.be/calendar/ical/806409709075190109.ics?s=e161043e5c000addce81cec1bf5fa42f' }
+    { key: 'B', label: 'Booking.com', url: 'https://agave-ical.fjanssens.workers.dev/?src=B' },
+    { key: 'A', label: 'Airbnb',      url: 'https://agave-ical.fjanssens.workers.dev/?src=A' }
   ];
   // dayKey (yyyymmdd-getal) -> 'B' | 'A' | 'AB'
   var SOURCE_BY_DAY = Object.create(null);
