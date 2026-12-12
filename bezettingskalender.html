@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AGAVE House – Bezettingskalender</title>
+<style>
+  :root {
+    --terracotta: #b0562f; --terracotta-dark: #8a3f1f;
+    --sand: #f4ece1; --sand-deep: #e9dcc9;
+    --ink: #2f2418; --ink-soft: #6b5a48; --olive: #7a7a52;
+    --cream: #fbf7f0; --booked: #c97b4a; --manual: #7a7a52;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--cream); line-height: 1.6; padding: 32px 20px 60px; }
+  .sans { font-family: Verdana, "DejaVu Sans", sans-serif; }
+  header { max-width: 1100px; margin: 0 auto 26px; }
+  .kicker { font-family: Verdana, sans-serif; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
+  h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 400; font-style: italic; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto 22px; }
+  #status { font-family: Verdana, sans-serif; font-size: 12px; color: var(--ink-soft); }
+  #status.live { color: var(--olive); }
+  #status.offline { color: #a33; }
+  button { font-family: Verdana, sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 10px 20px; border: 1px solid var(--terracotta); color: var(--terracotta); background: transparent; border-radius: 999px; cursor: pointer; }
+  button:hover { background: var(--terracotta); color: #fff; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; font-family: Verdana, sans-serif; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); align-items: center; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+  .lg-free { background: #fff; border: 1px solid #e4d6c2; }
+  .lg-b { background: var(--booked); color: #fff; text-align: center; font-style: normal; font-size: 9px; line-height: 14px; }
+  .lg-m { background: var(--manual); color: #fff; text-align: center; font-style: normal; font-size: 9px; line-height: 14px; }
+  .grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+  .month { background: #fff; border: 1px solid #e4d6c2; border-radius: 10px; padding: 16px; }
+  .month h2 { font-size: 19px; font-weight: 400; margin-bottom: 12px; color: var(--terracotta-dark); }
+  .dow, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .dow span { font-family: Verdana, sans-serif; font-size: 10px; text-align: center; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .05em; padding-bottom: 6px; }
+  .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-family: Verdana, sans-serif; font-size: 12px; border-radius: 6px; background: #fff; border: 1px solid #eee2d0; color: var(--ink); cursor: pointer; }
+  .day:hover { border-color: var(--terracotta); }
+  .day.pad { visibility: hidden; border: none; cursor: default; }
+  .day.today { border: 2px solid var(--olive); }
+  .day.booked { background: var(--booked); color: #fff; font-size: 9px; font-weight: bold; border-color: var(--booked); }
+  .day.manual { background: var(--manual); color: #fff; font-size: 9px; font-weight: bold; border-color: var(--manual); }
+  .day.both { background: repeating-linear-gradient(135deg, var(--booked), var(--booked) 6px, var(--manual) 6px, var(--manual) 12px); color: #fff; font-size: 9px; font-weight: bold; border-color: var(--manual); }
+  /* Paneel: eigen bezetting */
+  .panel { max-width: 1100px; margin: 34px auto 0; background: #fff; border: 1px solid #e4d6c2; border-radius: 10px; padding: 22px; }
+  .panel h2 { font-size: 22px; font-weight: 400; color: var(--terracotta-dark); margin-bottom: 6px; }
+  .panel p.note { font-size: 13px; color: var(--ink-soft); font-style: italic; margin-bottom: 16px; }
+  .formrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .formrow label { display: block; font-family: Verdana, sans-serif; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .formrow input, .formrow select { font-family: Verdana, sans-serif; font-size: 13px; padding: 8px 10px; border: 1px solid #d8c7ae; border-radius: 6px; background: var(--cream); color: var(--ink); }
+  button.solid { background: var(--terracotta); color: #fff; border: none; }
+  button.solid:hover { background: var(--terracotta-dark); }
+  .list { margin-top: 18px; }
+  .entry { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee2d0; font-family: Verdana, sans-serif; font-size: 13px; }
+  .entry .meta b { color: var(--terracotta-dark); }
+  .entry button.del { padding: 4px 14px; font-size: 10px; border-color: #a33; color: #a33; }
+  footer { max-width: 1100px; margin: 26px auto 0; font-family: Verdana, sans-serif; font-size: 11px; color: var(--ink-soft); }
+  .hint { font-size: 11px; color: var(--ink-soft); margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">AGAVE House &middot; Prince Albert</div>
+  <h1>Bezettingskalender</h1>
+</header>
+
+<div class="bar">
+  <div class="legend">
+    <span><i class="lg-free"></i>Vrij</span>
+    <span><i class="lg-b">A</i>Airbnb</span>
+    <span><i class="lg-b">B</i>Booking.com</span>
+    <span><i class="lg-m">E</i>Eigen invoer</span>
+    <span><i class="lg-b"></i>+ <i class="lg-m"></i>&nbsp;beide</span>
+  </div>
+  <div>
+    <span id="status">Bezetting controleren&hellip;</span>
+    <button id="refresh" style="margin-left:14px">Vernieuwen</button>
+  </div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="panel" id="panel">
+  <h2>Eigen bezetting invullen</h2>
+  <p class="note">Voor directe reserveringen, opties of privégebruik. Klik ook op een dag in de kalender om snel een periode te starten.</p>
+  <div class="formrow">
+    <div><label for="mfrom">Van</label><input type="date" id="mfrom" /></div>
+    <div><label for="mto">Tot en met</label><input type="date" id="mto" /></div>
+    <div><label for="mlabel">Omschrijving</label><input type="text" id="mlabel" placeholder="bv. Directe boeking Jan" size="24" /></div>
+    <button class="solid" id="addManual">Toevoegen</button>
+  </div>
+  <div class="hint">Je invoer wordt lokaal in deze browser opgeslagen (localStorage) en blijft daar staan. Let op: dit blokkeert niets op Booking.com of Airbnb.</div>
+  <div class="list" id="mlist"></div>
+</div>
+
+<footer id="updated"></footer>
+
+<script>
+  var SOURCES = [
+    { key: 'B', label: 'Booking.com', url: 'https://agave-ical.fjanssens.workers.dev/?src=B' },
+    { key: 'A', label: 'Airbnb',      url: 'https://agave-ical.fjanssens.workers.dev/?src=A' }
+  ];
+  var MONTHS = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  var DOW = ['ma','di','wo','do','vr','za','zo'];
+  var PAST_MONTHS = 6, FUTURE_MONTHS = 12;
+  var SOURCE_BY_DAY = Object.create(null); // yyyymmdd -> 'A'|'B'|'AB'
+
+  var keyOf = function (d) { return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+  var iso = function (d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+  /* ---- Eigen invoer (localStorage) ---- */
+  var LS_KEY = 'agave_manual_bookings';
+  var manual = [];
+  try { manual = JSON.parse(localStorage.getItem(LS_KEY) || '[]'); } catch (e) { manual = []; }
+  var saveManual = function () { localStorage.setItem(LS_KEY, JSON.stringify(manual)); };
+
+  var MANUAL_BY_DAY = Object.create(null);
+  var rebuildManual = function () {
+    MANUAL_BY_DAY = Object.create(null);
+    manual.forEach(function (b) {
+      var d = new Date(b.from + 'T00:00:00');
+      var end = new Date(b.to + 'T00:00:00');
+      end.setDate(end.getDate() + 1); // tot en met
+      for (; d < end; d.setDate(d.getDate() + 1)) MANUAL_BY_DAY[keyOf(d)] = b.label || 'Eigen';
+    });
+  };
+
+  /* ---- ICS ---- */
+  var unfold = function (text) { return text.replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, ''); };
+  var parseICS = function (text) {
+    var out = [];
+    var events = unfold(text).split('BEGIN:VEVENT').slice(1);
+    for (var i = 0; i < events.length; i++) {
+      var ds = events[i].match(/DTSTART[^:\r\n]*:(\d{8})/);
+      var de = events[i].match(/DTEND[^:\r\n]*:(\d{8})/);
+      if (ds && de) out.push({ start: ds[1], end: de[1] });
+    }
+    return out;
+  };
+  var markRange = function (startS, endS, key) {
+    var start = new Date(+startS.slice(0, 4), +startS.slice(4, 6) - 1, +startS.slice(6, 8));
+    var end = new Date(+endS.slice(0, 4), +endS.slice(4, 6) - 1, +endS.slice(6, 8)); // vertrekdag vrij
+    for (var d = start; d < end; d.setDate(d.getDate() + 1)) {
+      var k = keyOf(d);
+      SOURCE_BY_DAY[k] = SOURCE_BY_DAY[k] ? 'AB' : key;
+    }
+  };
+
+  var loadLive = function () {
+    var st = document.getElementById('status');
+    st.textContent = 'Bezetting controleren\u2026';
+    st.className = '';
+    Promise.allSettled(SOURCES.map(function (s) {
+      return fetch(s.url, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      });
+    })).then(function (results) {
+      var ok = 0;
+      results.forEach(function (res, i) {
+        if (res.status !== 'fulfilled') return;
+        ok++;
+        parseICS(res.value).forEach(function (ev) { markRange(ev.start, ev.end, SOURCES[i].key); });
+      });
+      if (ok === SOURCES.length) { st.textContent = 'Live bezetting geladen: Booking.com + Airbnb.'; st.className = 'live'; }
+      else if (ok === 1) { st.textContent = 'Gedeeltelijk geladen: \u00e9\u00e9n kalender bereikbaar, de andere niet.'; st.className = 'live'; }
+      else { st.textContent = 'Live kalenders niet bereikbaar. Probeer later opnieuw of controleer de worker.'; st.className = 'offline'; }
+      render();
+      document.getElementById('updated').textContent =
+        'Laatst vernieuwd: ' + new Date().toLocaleString('nl-BE') +
+        ' \u00b7 Bereik: 6 maanden terug tot 12 maanden vooruit \u00b7 Eigen invoer wordt lokaal opgeslagen';
+    });
+  };
+
+  /* ---- Kalender ---- */
+  var render = function () {
+    rebuildManual();
+    var grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var todayK = keyOf(today);
+    for (var m = -PAST_MONTHS; m <= FUTURE_MONTHS - 1; m++) {
+      var first = new Date(today.getFullYear(), today.getMonth() + m, 1);
+      var dim = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+      var offset = (first.getDay() + 6) % 7;
+      var html = '<div class="month"><h2>' + MONTHS[first.getMonth()] + ' ' + first.getFullYear() + '</h2><div class="dow">';
+      for (var i = 0; i < 7; i++) html += '<span>' + DOW[i] + '</span>';
+      html += '</div><div class="days">';
+      for (var p = 0; p < offset; p++) html += '<div class="day pad"></div>';
+      for (var d = 1; d <= dim; d++) {
+        var date = new Date(first.getFullYear(), first.getMonth(), d);
+        var k = keyOf(date);
+        var cls = 'day';
+        var txt = d;
+        var src = SOURCE_BY_DAY[k], man = MANUAL_BY_DAY[k];
+        if (src && man) { cls += ' both'; txt = src === 'AB' ? 'AB+E' : src + '+E'; }
+        else if (src) { cls += ' booked'; txt = src; }
+        else if (man) { cls += ' manual'; txt = 'E'; }
+        if (k === todayK) cls += ' today';
+        html += '<div class="' + cls + '" data-iso="' + iso(date) + '">' + txt + '</div>';
+      }
+      html += '</div></div>';
+      grid.insertAdjacentHTML('beforeend', html);
+    }
+  };
+
+  /* ---- Interactie ---- */
+  var selStart = null;
+  document.getElementById('grid').addEventListener('click', function (e) {
+    var day = e.target.closest('.day');
+    if (!day || !day.dataset.iso) return;
+    if (!selStart) {
+      selStart = day.dataset.iso;
+      document.getElementById('mfrom').value = selStart;
+      document.getElementById('mto').value = selStart;
+    } else {
+      var a = selStart, b = day.dataset.iso;
+      document.getElementById('mfrom').value = a <= b ? a : b;
+      document.getElementById('mto').value = a <= b ? b : a;
+      selStart = null;
+      document.getElementById('mlabel').focus();
+    }
+  });
+
+  var renderList = function () {
+    var el = document.getElementById('mlist');
+    if (!manual.length) { el.innerHTML = '<p class="hint">Nog geen eigen invoer.</p>'; return; }
+    manual.sort(function (x, y) { return x.from < y.from ? -1 : 1; });
+    el.innerHTML = manual.map(function (b, i) {
+      return '<div class="entry"><span class="meta"><b>' + b.from + ' &rarr; ' + b.to + '</b> &middot; ' + (b.label || 'Eigen bezetting') + '</span>' +
+             '<button class="del" data-i="' + i + '">Verwijderen</button></div>';
+    }).join('');
+  };
+  document.getElementById('mlist').addEventListener('click', function (e) {
+    var btn = e.target.closest('button.del');
+    if (!btn) return;
+    manual.splice(+btn.dataset.i, 1);
+    saveManual(); renderList(); render();
+  });
+  document.getElementById('addManual').addEventListener('click', function () {
+    var f = document.getElementById('mfrom').value, t = document.getElementById('mto').value;
+    if (!f || !t) { alert('Kies eerst een periode (van en tot en met).'); return; }
+    if (t < f) { var tmp = f; f = t; t = tmp; }
+    manual.push({ from: f, to: t, label: document.getElementById('mlabel').value.trim() });
+    saveManual();
+    document.getElementById('mlabel').value = '';
+    renderList(); render();
+  });
+
+  document.getElementById('refresh').addEventListener('click', loadLive);
+  renderList();
+  loadLive();
+</script>
+</body>
+</html>
