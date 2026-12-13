@@ -89,7 +89,7 @@
     <div><label for="mlabel">Omschrijving</label><input type="text" id="mlabel" placeholder="bv. Directe boeking Jan" size="24" /></div>
     <button class="solid" id="addManual">Toevoegen</button>
   </div>
-  <div class="hint">Je invoer wordt lokaal in deze browser opgeslagen (localStorage) en blijft daar staan. Let op: dit blokkeert niets op Booking.com of Airbnb.</div>
+  <div class="hint">Je invoer wordt automatisch opgeslagen in deze browser (localStorage) en blijft daar staan, ook als de maanden verschuiven: het kalenderbereik schuift mee met de huidige datum, maar alle invoer blijft in de lijst hieronder staan als historie. Let op: dit blokkeert niets op Booking.com of Airbnb.</div>
   <div class="list" id="mlist"></div>
 </div>
 
@@ -226,8 +226,12 @@
     var el = document.getElementById('mlist');
     if (!manual.length) { el.innerHTML = '<p class="hint">Nog geen eigen invoer.</p>'; return; }
     manual.sort(function (x, y) { return x.from < y.from ? -1 : 1; });
+    var todayIso = iso(new Date());
     el.innerHTML = manual.map(function (b, i) {
-      return '<div class="entry"><span class="meta"><b>' + b.from + ' &rarr; ' + b.to + '</b> &middot; ' + (b.label || 'Eigen bezetting') + '</span>' +
+      var past = b.to < todayIso; // volledig afgelopen -> historie
+      return '<div class="entry" style="' + (past ? 'opacity:.55' : '') + '"><span class="meta">' +
+             (past ? '<span class="sans" style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive)">Historie &middot; </span>' : '') +
+             '<b>' + b.from + ' &rarr; ' + b.to + '</b> &middot; ' + (b.label || 'Eigen bezetting') + '</span>' +
              '<button class="del" data-i="' + i + '">Verwijderen</button></div>';
     }).join('');
   };
