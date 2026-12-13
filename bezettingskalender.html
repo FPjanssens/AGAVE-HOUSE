@@ -147,6 +147,7 @@
   };
 
   var loadLive = function () {
+    SOURCE_BY_DAY = Object.create(null); // tabel leegmaken: geen dubbele markering bij verversen
     var st = document.getElementById('status');
     st.textContent = 'Bezetting controleren\u2026';
     st.className = '';
